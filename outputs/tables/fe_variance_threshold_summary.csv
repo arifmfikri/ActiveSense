@@ -1,0 +1,7 @@
+variance_threshold,kept_features,dropped_features
+0.0,561,0
+0.001,560,1
+0.005,556,5
+0.01,529,32
+0.02,482,79
+0.05,378,183

@@ -1,0 +1,6 @@
+pipeline,tr_shape,va_shape,fit_scope,anti_leakage_assert
+scaled (LR/KNN/SVM),"(5824, 561)","(1528, 561)",Fold 1 train only,PASS
+unscaled (RF/ET),"(5824, 561)","(1528, 561)",Fold 1 train only,PASS
+xgb_ready (passthrough),"(5824, 561)","(1528, 561)",Fold 1 train only,PASS
+scaler+PCA(0.95) -> 100 PCs,"(5824, 100)","(1528, 100)",Fold 1 train only,PASS
+CorrelationPruner(0.95) -> 252 feat,"(5824, 252)","(1528, 252)",Fold 1 train only,PASS

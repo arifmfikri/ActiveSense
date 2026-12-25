@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-25T17:37:36",
+  "random_seed": 42,
+  "train_shape": [
+    7352,
+    561
+  ],
+  "train_subjects": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    11,
+    14,
+    15,
+    16,
+    17,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "class_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "class_names": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "feature_count": 561,
+  "feature_catalog": "outputs/tables/features_catalog_disambiguated.csv",
+  "primary_champion": "ENS-SV-4M",
+  "test_set_touched": false,
+  "versions": {
+    "python": "3.15.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0"
+  },
+  "models": [
+    {
+      "exp_id": "ENS-SV-4M",
+      "model_name": "SoftVote(LR+SVC+ET+XGB)",
+      "role": "champion",
+      "artifact_file": "champion_ens_sv_4m.joblib",
+      "size_mb": 14.642,
+      "sha256": "044ad65ac47cb539efa03bb8ea736ad5ab9d433f59a457908ec9ef5cc961dde2",
+      "full_train_fit_sec": 15.673,
+      "cv_macro_f1_mean": 0.94353,
+      "cv_macro_f1_std": 0.03724,
+      "cv_sitting_recall_mean": 0.91663,
+      "cv_laying_f1_oof": 0.99646,
+      "config": {
+        "components": [
+          "LogReg",
+          "SVC_Linear+GrpCal",
+          "ExtraTrees",
+          "XGBoost"
+        ],
+        "weights": "equal"
+      },
+      "reload_smoke_ok": true
+    },
+    {
+      "exp_id": "HYB-XGBLAY-LR",
+      "model_name": "Hybrid(S1:LR, LAY:XGB, S/S:LR)",
+      "role": "co_candidate_hybrid",
+      "artifact_file": "hybrid_xgb_lay_lr.joblib",
+      "size_mb": 0.109,
+      "sha256": "9f2f068d20cce21eeb2f041acb6d2fe91461adfb681b7e99502eb69a9d50da4a",
+      "full_train_fit_sec": 1.394,
+      "cv_macro_f1_mean": 0.94192,
+      "cv_macro_f1_std": 0.03616,
+      "cv_sitting_recall_mean": 0.92472,
+      "cv_laying_f1_oof": 0.99858,
+      "config": {
+        "stage1": "LogReg",
+        "dynamic": "LogReg",
+        "static_laying": "XGBoost",
+        "static_sit_stand": "LogReg",
+        "routing": "soft"
+      },
+      "reload_smoke_ok": true
+    },
+    {
+      "exp_id": "TUN-SVC",
+      "model_name": "SVC (linear, Tuned+GrpCal)",
+      "role": "best_single_561",
+      "artifact_file": "single_svc_linear.joblib",
+      "size_mb": 3.597,
+      "sha256": "bf6503996b693fba966cdb6472817c9733c1537582aa84db1d2813567536e672",
+      "full_train_fit_sec": 3.547,
+      "cv_macro_f1_mean": 0.93788,
+      "cv_macro_f1_std": 0.0383,
+      "cv_sitting_recall_mean": 0.9219,
+      "cv_laying_f1_oof": 0.99574,
+      "config": {
+        "kernel": "linear",
+        "C": 0.09462496903220016,
+        "class_weight": null
+      },
+      "reload_smoke_ok": true
+    },
+    {
+      "exp_id": "TUN-SVC-RBF",
+      "model_name": "SVC (RBF, Tuned+GrpCal)",
+      "role": "reference_anguita2013",
+      "artifact_file": "ref_svc_rbf_anguita.joblib",
+      "size_mb": 6.411,
+      "sha256": "193140dcc877ee17623863a90edbeac2eb62f53858f67bccda294e1683b11037",
+      "full_train_fit_sec": 7.76,
+      "cv_macro_f1_mean": 0.93333,
+      "cv_macro_f1_std": 0.03351,
+      "cv_sitting_recall_mean": 0.89499,
+      "cv_laying_f1_oof": 0.99434,
+      "config": {
+        "kernel": "rbf",
+        "C": 14.464500285714783,
+        "class_weight": "balanced",
+        "gamma": 0.00011152328125494354
+      },
+      "reload_smoke_ok": true
+    },
+    {
+      "exp_id": "TC-RFE100-LR",
+      "model_name": "LogReg + RFE(100, step=50)",
+      "role": "best_reduced_trackc",
+      "artifact_file": "trackc_rfe100_lr.joblib",
+      "size_mb": 0.026,
+      "sha256": "030a2f49526eeea4d569568feb80aa6432152054c280b3e9c7e9e83b2286c75f",
+      "full_train_fit_sec": 7.153,
+      "cv_macro_f1_mean": 0.93965,
+      "cv_macro_f1_std": 0.03264,
+      "cv_sitting_recall_mean": 0.919,
+      "cv_laying_f1_oof": 0.99078,
+      "config": {
+        "n_features_to_select": 100,
+        "step": 50,
+        "logreg": {
+          "alpha": 1.6012926209997007,
+          "class_weight": null
+        }
+      },
+      "reload_smoke_ok": true
+    },
+    {
+      "exp_id": "EXP-A03",
+      "model_name": "LogReg (Baseline alpha=1.0)",
+      "role": "baseline_anchor",
+      "artifact_file": "baseline_logreg_a03.joblib",
+      "size_mb": 0.045,
+      "sha256": "b0ad50f78caae9eb5245b8981fec81f71293e0639325a4fe799c2239eba15a62",
+      "full_train_fit_sec": 1.264,
+      "cv_macro_f1_mean": 0.93484,
+      "cv_macro_f1_std": 0.03843,
+      "cv_sitting_recall_mean": 0.91542,
+      "cv_laying_f1_oof": null,
+      "config": {
+        "alpha": 1.0,
+        "l1_ratio": 0.0,
+        "class_weight": null
+      },
+      "reload_smoke_ok": true
+    }
+  ]
+}

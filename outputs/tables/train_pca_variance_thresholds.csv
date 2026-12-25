@@ -1,0 +1,5 @@
+variance_explained,n_components
+0.8,26
+0.9,63
+0.95,102
+0.99,179

@@ -1,0 +1,3 @@
+split,rows,cols,nan_count,inf_count,dup_rows,invalid_labels,dtypes_all_float64,feature_names_unique,subject_id_in_X,min_max_in_unit_interval
+train,7352,561,0,0,0.0,0,True,True,False,True
+test (read-only schema check),2947,561,0,0,,0,True,True,False,True

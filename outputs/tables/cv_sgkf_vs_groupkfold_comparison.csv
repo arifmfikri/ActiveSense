@@ -1,0 +1,3 @@
+splitter,min_val_rows,max_val_rows,subjects_per_fold,max_class_pct_std,mean_class_pct_std
+"StratifiedGroupKFold(5, shuffle=True, seed=42)",1382,1633,"[4, 4, 5, 4, 4]",1.309,0.711
+GroupKFold(5),1410,1685,"[4, 4, 4, 4, 5]",1.849,1.238

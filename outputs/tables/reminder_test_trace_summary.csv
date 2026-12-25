@@ -1,0 +1,2 @@
+subject_id,n_windows,simulated_span_sec,true_sitting_windows,pred_sitting_windows,smoothed_sitting_windows,max_accumulated_sitting_sec,trigger_count_45min,final_state
+24,381,486.4,68,68,68,43.52,0,IDLE_ACTIVE

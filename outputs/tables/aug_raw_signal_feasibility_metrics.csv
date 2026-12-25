@@ -1,0 +1,11 @@
+transform,metric,value,label_validity_risk
+Jittering (sigma=0.02*ch_std),noise_std / SITTING body_acc_x std,0.26,Sedang
+Jittering (sigma=0.05*ch_std),noise_std / SITTING body_acc_x std,0.64,Tinggi
+Scaling (sigma=0.05),mean |delta ||g||| (g),0.0359,Sedang (merusak invarian 1g pada total_acc)
+Scaling (sigma=0.1),mean |delta ||g||| (g),0.0701,Tinggi (merusak invarian 1g & orientasi)
+3D Rotation (5 deg),SITTING gravity flips closer to STAND/LAY (%),7.26,Rendah-Sedang
+3D Rotation (15 deg),SITTING gravity flips closer to STAND/LAY (%),18.14,Tinggi
+3D Rotation (45 deg),SITTING gravity flips closer to STAND/LAY (%),49.52,Sangat Tinggi (rusak label)
+3D Rotation (90 deg),SITTING gravity flips closer to STAND/LAY (%),81.96,Sangat Tinggi (rusak label)
+Magnitude Warping (sigma=0.15),"mean |delta ||g||| (g, 300 SITTING)",0.0517,Sedang (distorsi 1g pada statis; lebih aman utk body_acc/dinamis)
+Time Warping (sigma=0.15),"mean |delta peak freq| WALKING (Hz, 300 win)",0.1784,"Rendah-Sedang (wajar jika sigma kecil, hati-hati kadens)"

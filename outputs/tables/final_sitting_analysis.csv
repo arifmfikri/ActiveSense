@@ -1,0 +1,7 @@
+exp_id,model_name,role,sitting_total,tp_sitting,fp_sitting,fn_sitting,fp_from_standing,fp_from_laying,fp_from_dynamic,fn_to_standing,fn_to_laying,fn_to_dynamic,sitting_precision,sitting_recall,sitting_f1
+ENS-SV-4M,SoftVote(LR+SVC+ET+XGB),champion,491,439,13,52,13,0,0,49,1,2,0.9712389380530974,0.8940936863543788,0.9310710498409331
+HYB-XGBLAY-LR,"Hybrid(S1:LR, LAY:XGB, S/S:LR)",co_candidate_hybrid,491,435,13,56,13,0,0,55,0,1,0.9709821428571429,0.8859470468431772,0.9265175718849841
+TUN-SVC,"SVC (linear, Tuned+GrpCal)",best_single_561,491,436,18,55,18,0,0,53,1,1,0.960352422907489,0.8879837067209776,0.9227513227513228
+TUN-SVC-RBF,"SVC (RBF, Tuned+GrpCal)",reference_anguita2013,491,436,39,55,39,0,0,54,0,1,0.9178947368421052,0.8879837067209776,0.9026915113871635
+TC-RFE100-LR,"LogReg + RFE(100, step=50)",best_reduced_trackc,491,427,19,64,19,0,0,62,1,1,0.9573991031390134,0.869653767820774,0.9114194236926361
+EXP-A03,LogReg (Baseline alpha=1.0),baseline_anchor,491,430,14,61,14,0,0,58,1,2,0.9684684684684685,0.8757637474541752,0.9197860962566845

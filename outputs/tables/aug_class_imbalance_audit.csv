@@ -1,0 +1,7 @@
+activity_id,activity_name,train_count,pct,gap_to_majority,pct_increase_if_balanced
+1,WALKING,1226,16.68,181,14.76
+2,WALKING_UPSTAIRS,1073,14.59,334,31.13
+3,WALKING_DOWNSTAIRS,986,13.41,421,42.7
+4,SITTING,1286,17.49,121,9.41
+5,STANDING,1374,18.69,33,2.4
+6,LAYING,1407,19.14,0,0.0

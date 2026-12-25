@@ -1,0 +1,35 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+.vscode/
+.idea/
+
+# Local / temporary files
+*.log
+*.tmp
+.env
+
+# Local agent tooling (not part of the research repository)
+AGENTS.md
+.agents/
+.gemini/
+
+# Third-party reference PDFs (not redistributed in public repository)
+papers/*.pdf
+
